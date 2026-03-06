@@ -33,9 +33,9 @@ ALLOWED_HOSTS = []
 INSTALLED_APPS = [
     'django.contrib.admin',
     'rest_framework',
-'corsheaders',
-'core',
-'sabritas',
+    'corsheaders',
+    'core',
+    'sabritas',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
@@ -135,3 +135,6 @@ CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
     "http://127.0.0.1:5173",
 ]
+
+AES_SECRET_KEY = "MiClaveSecreta32BytesExactoAqui!"   # 32 chars → AES-256
+AES_IV         = "VectorInicial16B"                    # 16 chars

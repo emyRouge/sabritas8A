@@ -1,18 +1,14 @@
-
-from django.urls import path, include
-from .views import SecureSabritaCreateAPIView, SecureSabritaListAPIView
-from rest_framework.routers import DefaultRouter
-from .views import SabritaViewSet, EncryptAPIView, DecryptAPIView
-
-router = DefaultRouter()
-router.register(r'sabritas', SabritaViewSet, basename='sabrita')
+from django.urls import path
+from .views import (
+    SabritaListAPIView,
+    SabritaCreateAPIView,
+    SabritaUpdateAPIView,
+    SabritaDeleteAPIView,
+)
 
 urlpatterns = [
-    path('api/', include(router.urls)),
-    path('api/encrypt/', EncryptAPIView.as_view(), name='encrypt'),
-    path('api/decrypt/', DecryptAPIView.as_view(), name='decrypt'),
-
-    #Nuevos endpoints para “viaje cifrado desde el front”
-    path('api/secure/sabritas/', SecureSabritaCreateAPIView.as_view(), name='secure_create'),
-    path('api/secure/sabritas/list/', SecureSabritaListAPIView.as_view(), name='secure_list'),
+    path("api/sabritas/", SabritaListAPIView.as_view(), name="sabrita_list"),
+    path("api/sabritas/create/", SabritaCreateAPIView.as_view(), name="sabrita_create"),
+    path("api/sabritas/<int:pk>/", SabritaUpdateAPIView.as_view(), name="sabrita_update"),
+    path("api/sabritas/<int:pk>/delete/", SabritaDeleteAPIView.as_view(), name="sabrita_delete"),
 ]

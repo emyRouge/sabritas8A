@@ -14,9 +14,9 @@ db.sqlite3
 staticfiles/
 
 # Node / React
-front/node_modules/
-front/dist/
-front/.vite/
+front-sabritas/node_modules/
+front-sabritas/dist/
+front-sabritas/.vite/
 
 # OS / Editor
 .DS_Store
